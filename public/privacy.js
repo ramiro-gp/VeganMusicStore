@@ -12,30 +12,24 @@
 
   let choice = read();
   let started = false;
-  const footer = document.querySelector('.footer-navigation, footer');
-  if (!footer) return;
-  const edit = document.createElement('button');
-  edit.type = 'button';
-  edit.textContent = 'Preferencias de cookies';
-  edit.style.cssText = 'display:block;background:none;color:inherit;border:0;padding:10px 0;font:inherit;text-decoration:underline;cursor:pointer';
-  if (!footer.matches('.footer-navigation')) edit.style.margin = '8px auto 0';
-  footer.append(edit);
+  const edit = document.querySelector('[data-cookie-settings]');
+  if (!edit) return;
+  edit.hidden = false;
 
   const dialog = document.createElement('dialog');
   dialog.id = 'vr-consent';
   dialog.setAttribute('aria-labelledby', 'vr-heading');
-  dialog.setAttribute('aria-describedby', 'vr-info vr-hint');
+  dialog.setAttribute('aria-describedby', 'vr-info vr-data');
   dialog.innerHTML = `
     <div class="vr-sheet">
-      <h2 id="vr-heading" tabindex="-1" autofocus>¿Nos ayudás a mejorar?</h2>
-      <p id="vr-info">Con tu permiso, Google Analytics usa cookies para medir visitas, procedencia y clics.</p>
-      <p>Sin pedirte datos sensibles. Guardar tu elección ocupa muy poquito.</p>
+      <h2 id="vr-heading" tabindex="-1" autofocus>AYUDANOS A MEJORAR</h2>
+      <p id="vr-info">Usamos cookies para medir visitas, procedencia y clics.</p>
+      <p id="vr-data">No obtenemos datos sensibles.</p>
       <div id="vr-settings" hidden>
         <label>Visitas y procedencia<input type="checkbox" role="switch" checked></label>
         <label>Clics en enlaces<input type="checkbox" role="switch" checked></label>
-        <p>Los clics requieren medir visitas. Google puede estimar tu ciudad y reconocer tu navegador. Recordamos tu elección por 180 días.</p>
+        <p>Los clics requieren medir visitas.</p>
       </div>
-      <p id="vr-hint">Cerrá con la × o tocá afuera para rechazar.</p>
       <button class="vr-close" aria-label="Rechazar cookies" type="button">×</button>
       <div class="vr-actions">
         <button type="button" aria-controls="vr-settings" aria-expanded="false">Personalizar</button>
@@ -53,7 +47,7 @@
   function expand(open) {
     settings.hidden = !open;
     customize.setAttribute('aria-expanded', String(open));
-    customize.textContent = open ? 'Volver' : 'Personalizar';
+    customize.hidden = open;
   }
   function show(open) {
     visits.checked = choice?.visits ?? true;
