@@ -1,0 +1,95 @@
+#vr-consent {
+  --action: var(--accent-ink, #ac2916);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(27rem, 92vw);
+  max-height: 92dvh;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 5px var(--ink);
+  font: 16px/1.4 "IBM Plex Sans", Arial, sans-serif;
+  text-align: left;
+  overscroll-behavior: contain;
+}
+#vr-consent::backdrop { background: rgb(15 10 20 / .65); }
+html:has(#vr-consent[open]) { overflow: hidden; }
+#vr-consent .vr-sheet { padding: clamp(16px,5vw,26px); }
+#vr-consent h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 24px 16px 0;
+  font: 400 clamp(22px,6vw,28px)/1.2 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  color: inherit;
+}
+#vr-consent h2::before {
+  content: "";
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--paper) 4%,var(--accent) 5% 25%,transparent 26%),
+    repeating-radial-gradient(var(--ink) 0 3px,#514a55 3px 4px);
+}
+#vr-consent p { margin: 8px 0; font: inherit; color: inherit; }
+#vr-consent p:not(#vr-info) { font-size: 14px; color: var(--muted); }
+#vr-consent button { font: inherit; font-size: 15px; cursor: pointer; }
+#vr-consent input:disabled { opacity: .5; cursor: not-allowed; }
+#vr-consent .vr-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+#vr-consent .vr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+#vr-consent .vr-actions button {
+  padding: 10px 4px;
+  min-height: 46px;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+}
+#vr-consent .vr-actions button:last-child { background: var(--action); border-color: var(--action); color: white; }
+#vr-consent .vr-actions button:hover { box-shadow: 2px 2px var(--ink); }
+#vr-consent :is(button,input):focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+#vr-consent h2:focus { outline: none; }
+#vr-consent label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+#vr-consent input {
+  appearance: none;
+  margin: 0;
+  flex: 0 0 44px;
+  height: 26px;
+  border-radius: 30px;
+  background: var(--muted);
+  cursor: pointer;
+}
+#vr-consent input::before {
+  content: "";
+  display: block;
+  margin: 4px;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: white;
+}
+#vr-consent input:checked { background: var(--action); }
+#vr-consent input:checked::before { transform: translateX(18px); }

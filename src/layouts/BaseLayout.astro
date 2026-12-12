@@ -32,6 +32,7 @@ const { title, description, schema, noindex } = Astro.props;
     <p class="storage-notice shell" data-storage-notice hidden role="status">Tu navegador no permite guardar el carrito. La selección puede perderse al cambiar de página; podés consultar cada disco directamente por WhatsApp.</p>
     <main id="contenido" tabindex="-1"><slot /></main>
     <Footer />
+    <script is:inline defer src="/privacy.js"></script>
     <script>import '../scripts/cart-global';</script>
   </body>
 </html>
