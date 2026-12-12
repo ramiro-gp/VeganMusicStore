@@ -17,9 +17,13 @@ export default defineConfig({
   output: 'static',
   site,
   trailingSlash: 'always',
-  integrations: production ? [sitemap({ filter: url => {
-    const pathname = new URL(url).pathname;
-    return !['/404/', '/404.html', '/carrito/'].includes(pathname) && !(variant === 'v2' && pathname === '/catalogo/');
-  } })] : [],
+  integrations: production ? [sitemap({
+    // Hostinger serves this standalone page outside the Astro build.
+    customPages: new URL(site).hostname === 'veganrecords.com.ar' ? [new URL('/links/', site).href] : [],
+    filter: url => {
+      const pathname = new URL(url).pathname;
+      return !['/404/', '/404.html', '/carrito/'].includes(pathname) && !(variant === 'v2' && pathname === '/catalogo/');
+    },
+  })] : [],
   vite: { plugins: [tailwindcss()] },
 });
