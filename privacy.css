@@ -93,3 +93,17 @@ html:has(#vr-consent[open]) { overflow: hidden; }
 }
 #vr-consent input:checked { background: var(--action); }
 #vr-consent input:checked::before { transform: translateX(18px); }
+[data-cookie-settings] {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 32px;
+  cursor: pointer;
+}
+[data-cookie-settings]:hover { text-decoration: underline; }
+footer > [data-cookie-settings]:not([hidden]) { display: block; margin: 8px auto 0; text-decoration: underline; }
+#vr-consent .vr-actions button:last-child { grid-column: 2; }
