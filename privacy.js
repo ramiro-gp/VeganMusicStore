@@ -119,6 +119,11 @@
       const value = params.get(name);
       if (value && /^[\w.-]{1,64}$/.test(value)) page.searchParams.set(name, value);
     }
+    // GA can read location directly, even when page_location is specified.
+    // Keep section anchors working, but strip unrelated query data before loading it.
+    if (location.search !== page.search) {
+      history.replaceState(history.state, '', page.href + location.hash);
+    }
     tag('config', id, {
       page_location: page.href,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
