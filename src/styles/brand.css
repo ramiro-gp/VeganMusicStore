@@ -1,5 +1,5 @@
 /* Original brand artwork is displayed without filters or recolouring. */
-:root { --header-height: 92px; }
+:root { --header-height: 93px; }
 .header-inner { min-height: 92px; }
 .wordmark { flex: 0 0 auto; padding-block: 8px; }
 .brand-logo { height: auto; object-fit: contain; }
@@ -15,7 +15,7 @@
 .sleeve-star { color: var(--accent-ink); }
 .footer-credit-icon, .footer-credit a { color: var(--accent); }
 @media (max-width: 767px) {
-  :root { --header-height: 84px; }
+  :root { --header-height: 85px; }
   .header-inner { min-height: 84px; }
   .brand-logo-header { width: 78px; }
 }

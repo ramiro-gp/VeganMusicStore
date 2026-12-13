@@ -72,8 +72,10 @@ main:focus { outline: none; }
 .button:hover .lucide-arrow-up-right, .text-link:hover .lucide-arrow-up-right, .contact-link:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
 .text-link { border-bottom: 1px solid currentColor; }
 .text-link:hover { color: var(--accent-ink); }
-/* Keep the sticky header on a stable composited layer during scrolling. */
-.site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateZ(0); backface-visibility: hidden; }
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); }
+/* Without JS the expanded navigation stays in flow and sizes the header. */
+html.has-js body { padding-top: var(--header-height); }
+html.has-js .site-header { position: fixed; inset-inline: 0; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .wordmark { font-family: "Anton", sans-serif; font-size: 26px; line-height: 1; min-height: 44px; display: flex; align-items: center; letter-spacing: -.02em; }
 .brand-dot { display: inline-block; width: 14px; height: 14px; color: var(--accent); vertical-align: top; margin-left: 3px; }

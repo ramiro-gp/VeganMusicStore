@@ -7,7 +7,7 @@ if (header && toggle && navigation) {
   const background = Array.from(document.querySelectorAll<HTMLElement>('body > main, body > footer, body > .storage-notice'));
 
   const measure = () => {
-    header.style.setProperty('--menu-header-height', `${header.getBoundingClientRect().height}px`);
+    document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
   };
 
   const setOpen = (requested: boolean) => {
@@ -59,7 +59,7 @@ if (header && toggle && navigation) {
   });
   mobile.addEventListener('change', () => setOpen(false));
   const observer = new ResizeObserver(measure);
-  observer.observe(header);
+  observer.observe(header, { box: 'border-box' });
   window.addEventListener('pageshow', () => { setOpen(false); measure(); });
   setOpen(false);
   measure();

@@ -27,7 +27,6 @@ if (hero && pin && content && header) {
   function measure() {
     if (measuring) return;
     measuring = true;
-    document.documentElement.style.setProperty('--header-height', `${header!.getBoundingClientRect().height}px`);
     hero!.dataset.enhanced = 'false';
     const headerHeight = header!.getBoundingClientRect().height;
     const sceneHeight = content!.offsetHeight;
