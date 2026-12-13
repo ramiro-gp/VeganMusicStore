@@ -1,4 +1,5 @@
 ---
+import catalogSearch from '../scripts/catalog-search.js?raw';
 import { products, snapshot } from '../lib/catalog-data';
 import { ArrowUpRight, Plus } from '@lucide/astro';
 import { normalizeText, syncDate } from '../lib/catalog';
@@ -18,10 +19,11 @@ const status = { listed: 'Stock en lista · confirmar', out: 'Sin stock en lista
     <label class="stock-filter"><input type="checkbox" data-stock-filter checked /> Con stock informado</label>
     <p class="catalog-count" aria-live="polite" aria-atomic="true" data-result-count>{products.length} títulos</p>
   </form>
-  <p class="catalog-disclaimer">Precios en efectivo / transferencia. Confirmá edición, precio y disponibilidad.<br />Última actualización del catálogo: <time datetime={snapshot.syncedAt}>{syncDate(snapshot)}</time>. La fecha cambia cuando se actualizan los datos.</p>
+  <p class="catalog-disclaimer">Precios en efectivo / transferencia.<br />Última actualización del catálogo: <time datetime={snapshot.syncedAt}>{syncDate(snapshot)}</time>.</p>
   <div class="catalog-feedback" role="status" aria-live="polite" aria-atomic="true"><span data-catalog-feedback></span><a href={routes.cart} data-cart-shortcut hidden>Ver carrito <ArrowUpRight size={14} aria-hidden="true" /></a></div>
   <div class="catalog-column-labels" aria-hidden="true"><span>ARTISTA / ÁLBUM / EDICIÓN</span><span>PRECIO DE LISTA</span><span>ARMÁ TU SELECCIÓN / HABLANOS</span></div>
   <ul class="catalog-list">
+    <script is:inline set:html={catalogSearch} />
     {products.map(item => {
       const url = whatsappUrl(productMessage(item));
       const onRequest = isOnRequest(item);
@@ -44,4 +46,4 @@ const status = { listed: 'Stock en lista · confirmar', out: 'Sin stock en lista
   </nav>
   <div class="catalog-empty" data-empty hidden><p class="large-copy">Ese disco todavía no aparece acá.</p><p>Probá con otra palabra o contanos qué estás buscando.</p><ContactLink class="button button-dark" message={siteConfig.messages.order}>Pedir un álbum</ContactLink></div>
 </section>
-<script>import '../scripts/catalog-search';</script>
+<script is:inline>document.querySelector('[data-catalog]').dispatchEvent(new Event('catalog-ready'));</script>

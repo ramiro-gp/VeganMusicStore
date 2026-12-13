@@ -24,7 +24,7 @@ const { title, description, schema, noindex } = Astro.props;
     <script is:inline>document.documentElement.classList.add('has-js');</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={antonFont} as="font" type="font/woff2" crossorigin />
-    <Seo title={title} description={description} schema={schema} noindex={noindex} />
+    <Seo title={title} description={description} noindex={noindex} />
   </head>
   <body data-catalog-synced-at={snapshot.syncedAt}>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -32,6 +32,7 @@ const { title, description, schema, noindex } = Astro.props;
     <p class="storage-notice shell" data-storage-notice hidden role="status">Tu navegador no permite guardar el carrito. La selección puede perderse al cambiar de página; podés consultar cada disco directamente por WhatsApp.</p>
     <main id="contenido" tabindex="-1"><slot /></main>
     <Footer />
+    {schema?.length ? <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')} /> : null}
     <script is:inline defer src="/privacy.js"></script>
     <script>import '../scripts/cart-global';</script>
   </body>
