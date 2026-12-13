@@ -9,6 +9,8 @@
 .slider-navigation button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
 .slider-navigation button:not(:disabled):hover { background: var(--accent); border-color: var(--accent); }
 .slider-track { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100vw - 1680px) / 2)); scrollbar-color: var(--accent) transparent; scrollbar-width: thin; padding-bottom: 18px; }
+#record-slider-home { scrollbar-width: none; }
+#record-slider-home::-webkit-scrollbar { display: none; }
 .slider-track:focus-visible { outline-offset: -3px; }
 .slider-records { display: flex; gap: var(--card-gap); list-style: none; padding: 0 max(var(--gutter), calc((100vw - 1680px) / 2)); margin: 0; width: max-content; min-width: 100%; }
 .slider-record { flex: 0 0 var(--card-width); width: var(--card-width); scroll-snap-align: start; display: flex; flex-direction: column; }
