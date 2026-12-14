@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "syncedAt": "2026-11-30T15:28:03.668Z",
+  "syncedAt": "2026-12-14T03:11:01.165Z",
   "products": [
     {
       "id": "9995494edfd2e674",
@@ -16427,8 +16427,8 @@
       "priceCashArs": 88000,
       "priceCardOneArs": 98560,
       "installment3Ars": 36139,
-      "stockStatus": "listed",
-      "stockRaw": "1",
+      "stockStatus": "out",
+      "stockRaw": "0",
       "origin": "CHILE",
       "label": null,
       "coverKey": null,
