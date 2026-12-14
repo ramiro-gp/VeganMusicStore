@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "syncedAt": "2026-12-14T03:11:01.165Z",
+  "syncedAt": "2026-12-14T03:27:46.232Z",
   "products": [
     {
       "id": "9995494edfd2e674",
@@ -1664,8 +1664,8 @@
       "priceCashArs": 48150,
       "priceCardOneArs": 53928,
       "installment3Ars": 19774,
-      "stockStatus": "listed",
-      "stockRaw": "1",
+      "stockStatus": "out",
+      "stockRaw": "0",
       "origin": "IMPORTADO",
       "label": null,
       "coverKey": null,
